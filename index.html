@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Auréa Dental — Private dentistry in London</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="mark" viewBox="0 0 48 48">
+          <g
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+          >
+            <path
+              d="M25 9C14 0 2 8 5 20c2 7 3 20 9 22 6 2 4-17 11-18 8-1 5 22 11 17 4-4 4-12 7-21C46 8 35 3 28 7L17 13"
+            />
+            <path
+              d="M30 13q-1 6-6 6 5 1 6 7 1-6 6-7-5 0-6-6"
+              fill="currentColor"
+              stroke="none"
+            />
+          </g>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path
+            d="M4 12h16M13 5l7 7-7 7"
+            stroke="currentColor"
+            stroke-width="1.6"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <section id="home">
+        <div class="stage">
+          <div class="panel">
+          <header>
+            <a class="logo" href="#home"
+              ><svg><use href="#mark" /></svg>Auréa<span>Dental</span></a
+            >
+            <nav>
+              <a href="#home">Home</a><a href="#treatments">Treatments</a
+              ><a href="#practice">Our practice</a><a href="#dentists">Dentists</a><a href="#results">Results</a><a href="#faq">FAQs</a>
+            </nav>
+            <button class="book">
+              Book a visit <svg><use href="#arrow" /></svg>
+            </button>
+            <button
+              id="menu"
+              aria-label="Toggle navigation"
+              aria-expanded="false"
+            >
+              <i></i><i></i>
+            </button>
+          </header>
+          <div class="art" aria-hidden="true">
+            <div class="model"><img src="assets/upright.webp" alt=""><canvas></canvas></div>
+            <div class="front">
+              <div class="piece implant"></div>
+              <div class="ladder"></div>
+              <div class="piece worker left"></div>
+              <div class="piece worker middle"></div>
+              <div class="piece worker right"></div>
+              <div class="piece worker polish"></div>
+              <div class="rail"></div>
+              <div class="mist"></div>
+            </div>
+          </div>
+          <div class="intro">
+            <h1>Restore<br>Your True<br>Smile</h1>
+            <p>From everyday care to smile makeovers, our London team helps you feel confident in your smile.</p>
+          </div>
+          <div class="portrait"><a href="#dentists">Meet<br>our team ↗</a><div class="piece patient"></div></div>
+          </div>
+        </div>
+      </section>
+<section id="treatments" class="treatment-gallery"><div class="treatment-intro">
+          <small>01 / Treatments</small>
+          <h2><span>Care for</span> <span><em>your smile.</em></span></h2>
+        </div><div class="treatment-rows"><article class="treatment-row"><div><span class="treatment-index">01</span><h3>Check-up & cleaning</h3><p>Gentle examinations, professional cleaning and advice to keep your teeth and gums healthy.</p></div><button class="book treatment-photo photo-0" data-reason="New patient check-up" aria-label="Book check-up & cleaning"><span role="img" aria-label="A patient receiving a gentle dental examination"></span><span class="photo-arrow" aria-hidden="true">↗</span></button></article><article class="treatment-row"><div><span class="treatment-index">02</span><h3>Teeth whitening</h3><p>Explore professional whitening with a plan tailored to your teeth and the shade you have in mind.</p></div><button class="book treatment-photo photo-1" data-reason="Cosmetic consultation" aria-label="Book teeth whitening"><span role="img" aria-label="A woman framing her natural smile"></span><span class="photo-arrow" aria-hidden="true">↗</span></button></article><article class="treatment-row"><div><span class="treatment-index">03</span><h3>Clear aligners</h3><p>A discreet way to straighten your smile. We’ll assess your bite and talk through your options.</p></div><button class="book treatment-photo photo-2" data-reason="Clear aligners" aria-label="Book clear aligners"><span role="img" aria-label="A man holding a transparent dental aligner"></span><span class="photo-arrow" aria-hidden="true">↗</span></button></article><article class="treatment-row"><div><span class="treatment-index">04</span><h3>Restorative dentistry</h3><p>Repair worn or damaged teeth with carefully planned fillings and ceramic crowns.</p></div><button class="book treatment-photo photo-3" data-reason="Restorative consultation" aria-label="Book restorative dentistry"><span role="img" aria-label="A dentist demonstrating a ceramic restoration"></span><span class="photo-arrow" aria-hidden="true">↗</span></button></article></div></section>
+      <section id="results" class="smile-results" aria-labelledby="results-title">
+        <div class="results-heading">
+          <h2 id="results-title">Before <em>&amp; after.</em></h2>
+          <div>
+            <p>Drag the handle to compare each smile before and after treatment.</p>
+            <p class="results-note">AI-generated illustrations of possible changes.</p>
+          </div>
+        </div>
+        <div class="result-options" role="group" aria-label="Treatment examples">
+          <button type="button" aria-pressed="true" aria-controls="result-whitening">Teeth whitening</button>
+          <button type="button" aria-pressed="false" aria-controls="result-bonding">Composite bonding</button>
+        </div>
+        <figure class="result-case" id="result-whitening">
+          <div class="smile-comparison">
+            <img class="comparison-after" src="assets/result-whitening-after.webp" width="768" height="512" alt="After illustration with a brighter enamel shade" loading="lazy" draggable="false" />
+            <img class="comparison-before" src="assets/result-whitening-before.webp" width="768" height="512" alt="Before illustration with a warmer enamel shade" loading="lazy" draggable="false" />
+            <span class="comparison-label label-before" aria-hidden="true">Before</span>
+            <span class="comparison-label label-after" aria-hidden="true">After</span>
+            <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Teeth whitening comparison" aria-valuetext="50% before, 50% after" />
+          </div>
+          <figcaption><strong>Teeth whitening</strong><span>Whitening can lighten the shade of natural enamel.</span></figcaption>
+        </figure>
+        <figure class="result-case" id="result-bonding" hidden>
+          <div class="smile-comparison">
+            <img class="comparison-after" src="assets/result-bonding-after.webp" width="768" height="512" alt="After illustration with the gap closed with bonding" loading="lazy" draggable="false" />
+            <img class="comparison-before" src="assets/result-bonding-before.webp" width="768" height="512" alt="Before illustration with a small gap between the front teeth" loading="lazy" draggable="false" />
+            <span class="comparison-label label-before" aria-hidden="true">Before</span>
+            <span class="comparison-label label-after" aria-hidden="true">After</span>
+            <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Composite bonding comparison" aria-valuetext="50% before, 50% after" />
+          </div>
+          <figcaption><strong>Composite bonding</strong><span>Composite resin can close small gaps and reshape tooth edges.</span></figcaption>
+        </figure>
+      </section>
+      <section id="practice">
+        <small>02 / Our practice</small>
+        <h2>Time to <em>listen.</em></h2>
+        <p>
+          Your first visit starts with a conversation. Tell us what’s brought
+          you in, what makes you nervous and what you’d like to change. After a
+          gentle examination, we’ll walk you through your options and fees
+          before you decide.
+        </p>
+        <button class="book">
+          Plan your first visit <svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+      <section id="dentists" aria-labelledby="dentists-title">
+        <div class="dentists-header">
+          <div>
+            <h2 id="dentists-title">Meet your <em>dentists.</em></h2>
+            <p>Get to know the people behind your care, from your first check-up to the smile you’ve been working towards.</p>
+          </div>
+          <div class="dentists-controls" hidden>
+            <button type="button" aria-label="Previous dentist" aria-controls="dentist-profiles" data-step="-1">
+              <svg class="dentists-back" aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+            <button type="button" aria-label="Next dentist" aria-controls="dentist-profiles" data-step="1">
+              <svg aria-hidden="true"><use href="#arrow" /></svg>
+            </button>
+          </div>
+        </div>
+        <ul class="dentist-profiles" id="dentist-profiles">
+          <li class="dentist-profile">
+            <img src="assets/dentist-maya.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+            <div class="dentist-profile-caption">
+              <h3>Dr Maya Shah</h3>
+              <p>General &amp; preventive dentistry</p>
+            </div>
+          </li>
+          <li class="dentist-profile">
+            <img src="assets/dentist-daniel.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+            <div class="dentist-profile-caption">
+              <h3>Dr Daniel Brooks</h3>
+              <p>Cosmetic dentistry</p>
+            </div>
+          </li>
+          <li class="dentist-profile">
+            <img src="assets/dentist-lena.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+            <div class="dentist-profile-caption">
+              <h3>Dr Lena Park</h3>
+              <p>Clear aligner care</p>
+            </div>
+          </li>
+          <li class="dentist-profile">
+            <img src="assets/dentist-oliver.webp" width="512" height="512" alt="" loading="lazy" decoding="async" />
+            <div class="dentist-profile-caption">
+              <h3>Dr Oliver Bennett</h3>
+              <p>Restorative dentistry</p>
+            </div>
+          </li>
+        </ul>
+        <p class="dentists-note">Illustrative profiles for the Auréa Dental concept.</p>
+      </section>
+      <section class="lower" id="faq">
+        <div>
+          <small>03 / FAQs</small>
+          <h2>Before <em>you visit.</em></h2>
+        </div>
+        <div>
+          <details>
+            <summary>Do I need a referral?</summary>
+            <p>
+              No. You can request a new patient appointment directly, even if
+              it’s been years since your last check-up.
+            </p>
+          </details>
+          <details>
+            <summary>What if I feel anxious?</summary>
+            <p>
+              Let us know ahead of time. We can take breaks and agree on a hand
+              signal so you can pause the appointment whenever you need to.
+            </p>
+          </details>
+          <details>
+            <summary>What should I bring?</summary>
+            <p>
+              Bring a list of current medicines and any recent dental records or
+              X-rays you have. If you wear a retainer or night guard, bring that
+              too.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="visit-cta" id="book-visit" aria-labelledby="visit-title">
+        <img class="visit-portrait" src="assets/visit-smile.webp" width="660" height="990" alt="" loading="lazy" decoding="async" />
+        <div class="visit-copy">
+          <h2 id="visit-title">Ready for your <em>healthiest smile?</em></h2>
+          <p>Start with a consultation. We’ll listen to what you need and talk through the right care for your smile.</p>
+          <div class="visit-actions">
+            <button type="button" class="book">Book an appointment <svg aria-hidden="true"><use href="#arrow" /></svg></button>
+            <a href="#faq">Read the FAQs <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer" aria-labelledby="footer-title">
+      <div class="footer-opening">
+        <h2 id="footer-title">Let’s talk about <em>your smile.</em></h2>
+        <div class="footer-visit">
+          <p>Book a consultation to talk through your goals and find the right care for you.</p>
+          <button type="button" class="book">Book a consultation <svg aria-hidden="true"><use href="#arrow" /></svg></button>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <div>
+          <h3>Explore</h3>
+          <a href="#home">Home</a>
+          <a href="#treatments">Treatments</a>
+        </div>
+        <div>
+          <h3>Get to know us</h3>
+          <a href="#practice">Our practice</a>
+          <a href="#dentists">Meet your dentists</a>
+        </div>
+        <div>
+          <h3>Plan your visit</h3>
+          <a href="#faq">Frequently asked questions</a>
+        </div>
+        <a class="footer-top-link" href="#home">Back to top <span aria-hidden="true">↑</span></a>
+      </nav>
+      <div class="footer-wordmark" aria-label="Auréa Dental">
+        <span aria-hidden="true">Auréa<span>Dental</span></span>
+      </div>
+    </footer>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <h2>Plan <em>your visit.</em></h2>
+      <p>Demo planner. No appointment will be sent or booked.</p>
+      <form>
+        <label
+          >Reason for visiting<select id="reason">
+            <option>New patient check-up</option>
+            <option>Hygiene visit</option>
+            <option>Cosmetic consultation</option>
+            <option>Clear aligners</option>
+            <option>Restorative consultation</option>
+          </select></label
+        ><label>Preferred date<input type="date" id="date" required /></label
+        ><label
+          >Preferred time<select id="slot">
+            <option>Morning</option>
+            <option>Afternoon</option>
+          </select></label
+        ><button>Review visit</button>
+      </form>
+      <div id="review" hidden>
+        <p></p>
+        <button>Edit preferences</button>
+      </div>
+    </dialog>
+    <script src="app.js"></script>
+    <script type="module">
+      if (
+        document
+          .querySelector("canvas")
+          .getContext("webgl2", { alpha: true, antialias: true })
+      )
+        import("./scene.js");
+    </script>
+  </body>
+</html>
