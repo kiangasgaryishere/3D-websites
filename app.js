@@ -1,6 +1,8 @@
 const $ = (s) => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const art = $(".art");
+const home = $("#home");
+const stage = $(".stage");
 const model = $(".model");
 const traveller = document.createElement("div");
 traveller.className = "traveller";
@@ -14,7 +16,7 @@ function smooth(value) {
 
 function travel(jump) {
   const first = $("#treatments").getBoundingClientRect();
-  const h = $(".stage").offsetHeight;
+  const h = stage.offsetHeight;
   const w = document.documentElement.clientWidth;
   const distance = h - first.top;
   if (distance <= 0 && jump === 0 || reduce.matches) {
@@ -80,7 +82,8 @@ for(const [x,y] of [[43,17],[50,17],[57,17],[31,25],[66,50]]){
   }
 }
 function update(){
- const s=reduce.matches?0:Math.min(2,Math.max(0,scrollY/($("#home").offsetHeight/3)));
+ const scrollDistance = Math.max(1, home.offsetHeight - stage.offsetHeight);
+ const s = reduce.matches ? 0 : Math.min(2, Math.max(0, scrollY * 2 / scrollDistance));
  const panic=smooth(s/.15)*(1-smooth((s-1.2)/.25));
  const jump=smooth((s-1.42)/.58);
  const edge=44+56*smooth(jump/.36);
@@ -103,20 +106,33 @@ function update(){
  travel(jump);
 }
 update();
-addEventListener("scroll",update,{passive:true});
+let scrollFrame = 0;
+addEventListener("scroll", () => {
+  if (scrollFrame) return;
+  scrollFrame = requestAnimationFrame(() => {
+    scrollFrame = 0;
+    update();
+  });
+}, { passive: true });
 addEventListener("resize",update);
 reduce.addEventListener("change",update);
 new ResizeObserver(update).observe($("main"));
+const navigation = $("#primary-navigation");
+const menuButton = $("#menu");
 function menu(open) {
-  $("nav").classList.toggle("open", open);
-  $("#menu").setAttribute("aria-expanded", open);
+  navigation.classList.toggle("open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
 }
-$("#menu").onclick = () => menu(!$("nav").classList.contains("open"));
-document.addEventListener("click", (e) => {
-  if (!e.target.closest("#menu")) menu(false);
+menuButton.onclick = () => menu(!navigation.classList.contains("open"));
+document.addEventListener("click", (event) => {
+  if (menuButton.contains(event.target)) return;
+  if (!navigation.contains(event.target) || event.target.closest("a")) menu(false);
 });
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") menu(false);
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && navigation.classList.contains("open")) {
+    menu(false);
+    menuButton.focus();
+  }
 });
 const dialog = $("dialog");
 document
