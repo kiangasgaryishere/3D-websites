@@ -135,30 +135,38 @@ document.addEventListener("keydown", (event) => {
   }
 });
 const dialog = $("dialog");
-document
-  .querySelectorAll(".book")
-  .forEach((b) => (b.onclick = () => dialog.showModal()));
+const bookingForm = $("form");
+const bookingReview = $("#review");
+document.querySelectorAll(".book").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (button.dataset.reason) $("#reason").value = button.dataset.reason;
+    bookingForm.hidden = false;
+    bookingReview.hidden = true;
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  });
+});
 $("#close").onclick = () => dialog.close();
 const now = new Date();
 $("#date").min = new Date(now - now.getTimezoneOffset() * 60000)
   .toISOString()
   .slice(0, 10);
-$("form").onsubmit = (e) => {
+bookingForm.onsubmit = (e) => {
   e.preventDefault();
   $("#review p").textContent = [
     $("#reason").value,
     $("#date").value,
     $("#slot").value,
   ].join(" · ");
-  $("form").hidden = true;
-  $("#review").hidden = false;
+  bookingForm.hidden = true;
+  bookingReview.hidden = false;
+  $("#review button").focus();
 };
 $("#review button").onclick = () => {
-  $("#review").hidden = true;
-  $("form").hidden = false;
+  bookingReview.hidden = true;
+  bookingForm.hidden = false;
+  $("#reason").focus();
 };
-
-document.querySelectorAll("[data-reason]").forEach(button=>button.addEventListener("click",()=>{ $("#reason").value=button.dataset.reason; $("form").hidden=false; $("#review").hidden=true; }));
 
 const dentistProfiles = $("#dentist-profiles");
 const dentistControls = $(".dentists-controls");

@@ -1408,3 +1408,87 @@ dialog #close {
     position: relative;
   }
 }
+
+.hero-treatment-link,
+.photo-book-label,
+.dentists-swipe-hint {
+  display: none;
+}
+
+@media (max-width: 880px) {
+  .hero-treatment-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--lime);
+    color: var(--ink);
+    font-size: 14px;
+    pointer-events: auto;
+  }
+
+  .hero-treatment-link:hover {
+    background: #ffffff;
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .panel h1 {
+    font-size: min(16cqw, 7.4cqh);
+  }
+
+  .panel .art {
+    top: 51%;
+  }
+
+  .treatment-row .photo-arrow {
+    display: flex;
+    width: auto;
+    height: 40px;
+    gap: 8px;
+    padding-inline: 13px;
+    font-size: 16px;
+  }
+
+  .photo-book-label {
+    display: inline;
+    font-size: 13px;
+    font-weight: 650;
+  }
+}
+
+@media (max-width: 600px) and (max-height: 620px) and (orientation: portrait) {
+  .panel h1 {
+    font-size: min(15cqw, 7.2cqh);
+  }
+
+  .panel .art {
+    top: 53%;
+  }
+}
+
+@media (max-width: 950px) and (any-pointer: coarse) {
+  .dentists-controls {
+    align-items: center;
+  }
+
+  .dentists-swipe-hint {
+    display: inline;
+    margin-inline-end: 4px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dentists-controls {
+    width: 100%;
+  }
+
+  .dentists-swipe-hint {
+    margin-inline-end: auto;
+  }
+}
