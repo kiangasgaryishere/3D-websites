@@ -49,12 +49,13 @@ function travel(jump) {
   }
   const bottom = $("#book-visit").getBoundingClientRect().top;
   y = Math.min(y, bottom - width * 0.45);
+  if (document.dir === "rtl") x = w - x;
   x = mix(origin.left + origin.width / 2, x, enter);
   y = mix(origin.top + Math.max(0,distance) + origin.height / 2, y, enter);
   width = mix(origin.width, width * 0.9, enter);
   if (w <= h) y += h * 0.12 * jump * (1 - smooth(distance / (h * 0.6)));
   else y -= Math.sin(jump * Math.PI) * h * 0.14 + Math.abs(Math.sin(jump * Math.PI * 3)) * h * 0.034;
-  x -= Math.sin(jump * Math.PI) * w * (w <= h ? 0.03 : 0.08);
+  x -= (document.dir === "rtl" ? -1 : 1) * Math.sin(jump * Math.PI) * w * (w <= h ? 0.03 : 0.08);
 
   const teamBounds = $("#dentists").getBoundingClientRect();
   const teamCover = smooth((y - teamBounds.top + 48) / 96) *
@@ -154,9 +155,11 @@ $("#date").min = new Date(now - now.getTimezoneOffset() * 60000)
 bookingForm.onsubmit = (e) => {
   e.preventDefault();
   $("#review p").textContent = [
-    $("#reason").value,
-    $("#date").value,
-    $("#slot").value,
+    $("#reason").selectedOptions[0].text,
+    document.documentElement.lang === "fa"
+      ? new Date($("#date").value + "T12:00").toLocaleDateString("fa-IR-u-ca-gregory", { dateStyle: "long" })
+      : $("#date").value,
+    $("#slot").selectedOptions[0].text,
   ].join(" · ");
   bookingForm.hidden = true;
   bookingReview.hidden = false;
@@ -175,8 +178,9 @@ const [previousDentist, nextDentist] = dentistControls.querySelectorAll("button"
 function updateDentistControls() {
   const lastPosition = dentistProfiles.scrollWidth - dentistProfiles.clientWidth;
   dentistControls.hidden = lastPosition <= 1;
-  previousDentist.disabled = dentistProfiles.scrollLeft <= 1;
-  nextDentist.disabled = dentistProfiles.scrollLeft >= lastPosition - 1;
+  const position = Math.abs(dentistProfiles.scrollLeft);
+  previousDentist.disabled = position <= 1;
+  nextDentist.disabled = position >= lastPosition - 1;
 }
 
 dentistControls.querySelectorAll("button").forEach((button) => {
@@ -208,7 +212,9 @@ document.querySelectorAll(".smile-comparison input").forEach((slider) => {
   slider.addEventListener("input", () => {
     const before = slider.valueAsNumber;
     slider.parentElement.style.setProperty("--split", before + "%");
-    slider.setAttribute("aria-valuetext", before + "% before, " + (100 - before) + "% after");
+    slider.setAttribute("aria-valuetext", document.dir === "rtl"
+      ? before.toLocaleString("fa") + "٪ قبل، " + (100 - before).toLocaleString("fa") + "٪ بعد"
+      : before + "% before, " + (100 - before) + "% after");
   });
 });
 
@@ -226,3 +232,164 @@ if ("IntersectionObserver" in window && !reduce.matches) {
     sectionReveal.observe(target);
   });
 }
+
+// English lives in the markup. Keep the original nodes so a language change
+// preserves event handlers, open disclosures and selections.
+const persian = {
+  "Auréa Dental — Private dentistry in London": "دندان‌پزشکی اوریا | کلینیک خصوصی در لندن",
+  "Auréa": "اوریا",
+  "Dental": "دنتال",
+  "Auréa Dental": "اوریا دنتال",
+  "Main navigation": "منوی اصلی",
+  "Toggle navigation": "باز و بسته کردن منو",
+  "Home": "خانه",
+  "Treatments": "خدمات",
+  "Our practice": "کلینیک ما",
+  "Dentists": "دندان‌پزشکان",
+  "Results": "نتایج",
+  "FAQs": "پرسش‌های رایج",
+  "Book a visit": "رزرو نوبت",
+  "Restore": "لبخند ",
+  "Your True": "واقعی‌تان را",
+  "Smile": "پس بگیرید",
+  "From everyday care to smile makeovers, our London team helps you feel confident in your smile.": "از مراقبت روزانه تا اصلاح طرح لبخند، تیم ما در لندن همراهتان است تا با اعتمادبه‌نفس لبخند بزنید.",
+  "Explore treatments": "مشاهده خدمات",
+  "Meet": "آشنایی با",
+  "our team ↗": "تیم ما ↖",
+  "01 / Treatments": "۰۱ / خدمات",
+  "Care for": "مراقبت از",
+  "your smile.": "لبخندتان",
+  "01": "۰۱", "02": "۰۲", "03": "۰۳", "04": "۰۴",
+  "Check-up & cleaning": "معاینه و جرم‌گیری",
+  "Gentle examinations, professional cleaning and advice to keep your teeth and gums healthy.": "با معاینه دقیق، جرم‌گیری و آموزش مراقبت در خانه، به سلامت دندان‌ها و لثه‌هایتان کمک می‌کنیم.",
+  "Book check-up & cleaning": "رزرو معاینه و جرم‌گیری",
+  "A patient receiving a gentle dental examination": "بیمار در حال معاینه دندان‌پزشکی",
+  "Book consultation": "رزرو مشاوره",
+  "↗": "↖",
+  "Teeth whitening": "سفید کردن دندان‌ها",
+  "Explore professional whitening with a plan tailored to your teeth and the shade you have in mind.": "روش مناسب سفید کردن دندان‌ها را با توجه به وضعیت دندان‌ها و رنگ دلخواهتان انتخاب می‌کنیم.",
+  "Book teeth whitening": "رزرو سفید کردن دندان‌ها",
+  "A woman framing her natural smile": "زنی که لبخند طبیعی‌اش را در قاب نشان می‌دهد",
+  "Clear aligners": "ارتودنسی شفاف",
+  "A discreet way to straighten your smile. We’ll assess your bite and talk through your options.": "برای مرتب کردن دندان‌ها با پلاک‌های شفاف، نحوه قرار گرفتن دندان‌ها روی هم را بررسی می‌کنیم و گزینه‌ها را توضیح می‌دهیم.",
+  "Book clear aligners": "رزرو مشاوره ارتودنسی شفاف",
+  "A man holding a transparent dental aligner": "مردی با پلاک شفاف ارتودنسی در دست",
+  "Restorative dentistry": "دندان‌پزشکی ترمیمی",
+  "Repair worn or damaged teeth with carefully planned fillings and ceramic crowns.": "دندان‌های ساییده یا آسیب‌دیده را با پر کردن یا روکش سرامیکی ترمیم می‌کنیم.",
+  "Book restorative dentistry": "رزرو مشاوره ترمیم دندان",
+  "A dentist demonstrating a ceramic restoration": "دندان‌پزشک در حال نمایش نمونه ترمیم سرامیکی",
+  "Before": "قبل",
+  "& after.": "و بعد",
+  "After": "بعد",
+  "Drag the handle to compare each smile before and after treatment.": "دستگیره را به چپ و راست بکشید تا لبخند را قبل و بعد از درمان مقایسه کنید.",
+  "AI-generated illustrations of possible changes.": "این تصاویر را هوش مصنوعی برای نمایش نتایج احتمالی ساخته است.",
+  "Treatment examples": "نمونه‌های درمان",
+  "Composite bonding": "باندینگ کامپوزیت",
+  "After illustration with a brighter enamel shade": "بعد از درمان، با مینای روشن‌تر",
+  "Before illustration with a warmer enamel shade": "قبل از درمان، با مینای مایل به زرد",
+  "Teeth whitening comparison": "مقایسه رنگ دندان‌ها قبل و بعد از سفید کردن",
+  "Whitening can lighten the shade of natural enamel.": "سفید کردن می‌تواند رنگ طبیعی مینای دندان را روشن‌تر کند.",
+  "After illustration with the gap closed with bonding": "بعد از بستن فاصله دندان‌ها با کامپوزیت",
+  "Before illustration with a small gap between the front teeth": "قبل از درمان، با فاصله کمی بین دندان‌های جلو",
+  "Composite bonding comparison": "مقایسه قبل و بعد از باندینگ کامپوزیت",
+  "Composite resin can close small gaps and reshape tooth edges.": "با کامپوزیت می‌توان فاصله‌های کوچک را بست و فرم لبه دندان‌ها را اصلاح کرد.",
+  "02 / Our practice": "۰۲ / کلینیک ما",
+  "Time to": "برای شنیدن حرف‌هایتان",
+  "listen.": "وقت می‌گذاریم",
+  "Your first visit starts with a conversation. Tell us what’s brought you in, what makes you nervous and what you’d like to change. After a gentle examination, we’ll walk you through your options and fees before you decide.": "اولین دیدارمان با گفت‌وگو شروع می‌شود. از دلیل مراجعه، نگرانی‌ها و تغییراتی که دوست دارید بگویید. بعد از معاینه، روش‌های درمان و هزینه‌ها را توضیح می‌دهیم تا با خیال راحت تصمیم بگیرید.",
+  "Plan your first visit": "رزرو اولین نوبت",
+  "Meet your": "آشنایی با",
+  "dentists.": "دندان‌پزشکان ما",
+  "Get to know the people behind your care, from your first check-up to the smile you’ve been working towards.": "با دندان‌پزشکانی آشنا شوید که از اولین معاینه تا رسیدن به لبخند دلخواهتان همراه شما هستند.",
+  "Swipe to explore": "برای دیدن بقیه ورق بزنید",
+  "Previous dentist": "دندان‌پزشک قبلی",
+  "Next dentist": "دندان‌پزشک بعدی",
+  "Dr Maya Shah": "دکتر مایا شاه",
+  "General & preventive dentistry": "دندان‌پزشکی عمومی و پیشگیری",
+  "Dr Daniel Brooks": "دکتر دنیل بروکس",
+  "Cosmetic dentistry": "دندان‌پزشکی زیبایی",
+  "Dr Lena Park": "دکتر لنا پارک",
+  "Clear aligner care": "درمان با پلاک شفاف",
+  "Dr Oliver Bennett": "دکتر الیور بنت",
+  "Illustrative profiles for the Auréa Dental concept.": "این معرفی‌ها صرفاً نمونه‌هایی برای طرح آزمایشی اوریا دنتال هستند.",
+  "03 / FAQs": "۰۳ / پرسش‌های رایج",
+  "you visit.": "از مراجعه",
+  "Do I need a referral?": "آیا به معرفی‌نامه نیاز دارم؟",
+  "No. You can request a new patient appointment directly, even if it’s been years since your last check-up.": "خیر، حتی اگر سال‌ها از آخرین معاینه‌تان گذشته باشد، می‌توانید مستقیماً برای اولین ویزیت نوبت بگیرید.",
+  "What if I feel anxious?": "اگر اضطراب داشته باشم چه کنم؟",
+  "Let us know ahead of time. We can take breaks and agree on a hand signal so you can pause the appointment whenever you need to.": "از قبل به ما بگویید. می‌توانیم بین مراحل کمی استراحت کنیم و با هم یک علامت دست تعیین کنیم تا هر زمان لازم بود درمان را متوقف کنیم.",
+  "What should I bring?": "چه چیزهایی همراه بیاورم؟",
+  "Bring a list of current medicines and any recent dental records or X-rays you have. If you wear a retainer or night guard, bring that too.": "فهرست داروهای مصرفی، سوابق اخیر دندان‌پزشکی و عکس‌های دندان را همراه بیاورید. اگر از پلاک نگهدارنده یا محافظ شبانه استفاده می‌کنید، آن را هم بیاورید.",
+  "Ready for your": "برای لبخندی",
+  "healthiest smile?": "سالم‌تر آماده‌اید؟",
+  "Start with a consultation. We’ll listen to what you need and talk through the right care for your smile.": "با یک جلسه مشاوره شروع کنید. به خواسته‌هایتان گوش می‌دهیم و با هم روش مناسب مراقبت از دندان‌هایتان را پیدا می‌کنیم.",
+  "Book an appointment": "رزرو نوبت",
+  "Read the FAQs": "پرسش‌های رایج",
+  "Let’s talk about": "درباره",
+  "Book a consultation to talk through your goals and find the right care for you.": "برای گفت‌وگو درباره خواسته‌هایتان و انتخاب درمان مناسب، نوبت مشاوره بگیرید.",
+  "Book a consultation": "رزرو مشاوره",
+  "Footer navigation": "پیوندهای پایین صفحه",
+  "Explore": "دسترسی سریع",
+  "Get to know us": "درباره ما",
+  "Meet your dentists": "آشنایی با دندان‌پزشکان",
+  "Plan your visit": "برنامه‌ریزی برای مراجعه",
+  "Frequently asked questions": "پرسش‌های رایج",
+  "Back to top": "بازگشت به بالا",
+  "Close": "بستن",
+  "Plan": "برنامه‌ریزی",
+  "your visit.": "برای مراجعه",
+  "Demo planner. No appointment will be sent or booked.": "این فرم آزمایشی است. هیچ درخواستی ارسال و هیچ نوبتی ثبت نمی‌شود.",
+  "Reason for visiting": "دلیل مراجعه",
+  "New patient check-up": "اولین معاینه",
+  "Hygiene visit": "جرم‌گیری و بهداشت دهان",
+  "Cosmetic consultation": "مشاوره زیبایی",
+  "Restorative consultation": "مشاوره ترمیم دندان",
+  "Preferred date": "تاریخ دلخواه (میلادی)",
+  "Preferred time": "زمان دلخواه",
+  "Morning": "صبح",
+  "Afternoon": "بعدازظهر",
+  "Review visit": "بررسی اطلاعات نوبت",
+  "Edit preferences": "ویرایش اطلاعات"
+};
+
+const languageButton = $("#language");
+const translations = [];
+function registerTranslation(node) {
+  const original = node.nodeValue;
+  const key = original.trim().replace(/\s+/g, " ");
+  if (!Object.hasOwn(persian, key)) return;
+  const translation = node.parentElement?.matches("#footer-title em") ? "لبخندتان بگویید" : persian[key];
+  translations.push({ node, original, translated: original.replace(original.trim(), translation) });
+}
+const textNodes = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
+while (textNodes.nextNode()) {
+  if (!textNodes.currentNode.parentElement.closest("script, #language")) registerTranslation(textNodes.currentNode);
+}
+document.querySelectorAll("[aria-label], img[alt]").forEach(element => {
+  for (const name of ["aria-label", "alt"]) {
+    if (element.hasAttribute(name)) registerTranslation(element.getAttributeNode(name));
+  }
+});
+
+function setLanguage(language) {
+  const rtl = language === "fa";
+  document.documentElement.lang = language;
+  document.dir = rtl ? "rtl" : "ltr";
+  for (const { node, original, translated } of translations) node.nodeValue = rtl ? translated : original;
+  languageButton.lang = rtl ? "en" : "fa";
+  languageButton.dir = rtl ? "ltr" : "rtl";
+  languageButton.setAttribute("aria-label", rtl ? "Switch to English" : "تغییر زبان به فارسی");
+  $("#language span").textContent = rtl ? "English" : "فارسی";
+  document.querySelectorAll(".smile-comparison input").forEach(input => input.dispatchEvent(new Event("input")));
+  updateDentistControls();
+  update();
+}
+
+languageButton.onclick = () => {
+  const language = document.documentElement.lang === "fa" ? "en" : "fa";
+  setLanguage(language);
+  try { localStorage.setItem("aurea-language", language); } catch { /* Private browsing */ }
+};
+let preferredLanguage;
+try { preferredLanguage = localStorage.getItem("aurea-language"); } catch { /* Storage unavailable */ }
+if (preferredLanguage === "fa") setLanguage("fa");

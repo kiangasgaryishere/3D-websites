@@ -1492,3 +1492,99 @@ dialog #close {
     margin-inline-end: auto;
   }
 }
+
+@font-face {
+  font-family: Vazirmatn;
+  src: url("assets/vazirmatn.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+#language {
+  height: 44px;
+  min-width: 70px;
+  padding: 0 10px;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid #ffffff;
+  color: var(--ink);
+  font: 500 14px Sans, Arial, sans-serif;
+  transition: background-color .2s;
+}
+#language[lang="fa"] { font: 550 16px Vazirmatn, sans-serif; }
+#language svg { width: 18px; height: 18px; }
+#language:hover, #language:focus-visible { background: #fff; transform: none; }
+.panel header { gap: 12px; }
+.panel nav { margin-inline: auto; gap: min(2.2vw, 38px); }
+@media (max-width: 1050px) {
+  .panel nav { gap: 1.35vw; }
+  .panel nav a { font-size: 14px; }
+}
+@media (max-width: 880px) {
+  .panel header { gap: 5px; padding-inline: 3%; }
+  .panel nav.open { gap: 0 12px; }
+  .panel nav.open a:hover { color: var(--blue); }
+  .panel header .book { margin: 0; gap: 5px; padding-inline: 10px; }
+  .panel .logo { margin-inline-end: auto; }
+  #language { padding-inline: 7px; }
+}
+@media (max-width: 420px) {
+  #language { min-width: 54px; }
+  #language svg, .panel header .book svg { display: none; }
+  .panel header .book { padding-inline: 8px; }
+}
+@media (max-width: 355px) {
+  .panel .logo span { display: none; }
+}
+
+/* Persian typography and mirrored composition */
+html[dir="rtl"] body :where(*):not(#language, #language *) {
+  font-family: Vazirmatn, Arial, sans-serif;
+  font-style: normal;
+  letter-spacing: normal;
+}
+html[dir="rtl"] body { font-family: Vazirmatn, Arial, sans-serif; }
+html[dir="rtl"] body :is(h1,h2,h3,summary,small,.logo,.footer-wordmark,.treatment-index,.portrait a) {
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+[dir="rtl"] .logo span, [dir="rtl"] .footer-wordmark > span > span { margin: 0 .18em 0 0; }
+[dir="rtl"] .panel .logo svg { margin: 0 0 0 5px; }
+[dir="rtl"] .book svg { transform: rotate(-135deg); }
+[dir="rtl"] .panel .intro { left: auto; right: 4.2%; text-align: right; width: 45%; }
+html[dir="rtl"] .panel h1 {
+  font: 550 min(7.6cqw, 9.8cqh)/1.24 Vazirmatn, sans-serif;
+  margin: 0 0 2.2cqh;
+}
+[dir="rtl"] .panel p { line-height: 1.65; }
+[dir="rtl"] .panel .art { left: 26%; }
+[dir="rtl"] .front, [dir="rtl"] .portrait, [dir="rtl"] .portrait a { transform: scaleX(-1); }
+[dir="rtl"] .portrait { left: auto; right: 4.3%; }
+[dir="rtl"] .portrait a { margin-right: auto; }
+[dir="rtl"] .treatment-gallery { padding-inline: 6% 18%; }
+[dir="rtl"] .photo-arrow { right: auto; left: 10px; }
+[dir="rtl"] #practice { padding-inline: 45% 8vw; text-align: start; }
+[dir="rtl"] .lower { padding-inline: 8vw 45%; }
+[dir="rtl"] summary:after { float: left; }
+[dir="rtl"] .dentists-controls svg { scale: -1 1; }
+[dir="rtl"] .comparison-before { clip-path: inset(0 0 0 calc(100% - var(--split))); }
+[dir="rtl"] .comparison-divider { left: calc(100% - var(--split)); direction: ltr; }
+[dir="rtl"] .label-before { right: 14px; left: auto; }
+[dir="rtl"] .label-after { left: 14px; right: auto; }
+[dir="rtl"] #close { left: 14px; right: auto; }
+[dir="rtl"] #date { direction: ltr; }
+[dir="rtl"] .footer-wordmark { font-size: 14vw; text-align: center; }
+@media (max-aspect-ratio: 1/1) {
+  [dir="rtl"] .panel .intro { right: 6%; width: 88%; }
+  [dir="rtl"] .panel .art { left: 43%; }
+  html[dir="rtl"] .panel h1 { font-size: min(12.5cqw, 6cqh); margin-bottom: 1cqh; }
+  [dir="rtl"] .panel h1 br:first-child { display: none; }
+
+  [dir="rtl"] .panel p { width: 100%; }
+}
+@media (max-width: 760px) {
+  [dir="rtl"] .treatment-gallery { padding-inline: 6% 16%; }
+  [dir="rtl"] #practice { padding-inline: 27% 8vw; }
+  [dir="rtl"] .lower { padding-inline: 8vw 27%; }
+  html[dir="rtl"] body h2 { font-size: clamp(32px, 8.8vw, 48px); }
+}
